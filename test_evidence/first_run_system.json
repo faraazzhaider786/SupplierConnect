@@ -1,0 +1,206 @@
+{
+  "suite": "system",
+  "ranAt": "2026-12-31T03:49:05.881Z",
+  "node": "v24.19.0",
+  "database": "Firebase emulators (Auth and Firestore)",
+  "records": [
+    {
+      "id": "ST-01",
+      "area": "Inventory",
+      "title": "Shop adds a product with opening stock 20",
+      "expected": "Product saved, stock 20, one opening entry in the ledger",
+      "actual": "Stock 20, 1 ledger entry",
+      "result": "Pass",
+      "ms": 189
+    },
+    {
+      "id": "ST-02",
+      "area": "Inventory",
+      "title": "Shop adds the same product again",
+      "expected": "Refused with a clear message",
+      "actual": "sugar 1 KG (Packet) is already in your inventory. Adjust its stock instead.",
+      "result": "Pass",
+      "ms": 75
+    },
+    {
+      "id": "ST-03",
+      "area": "Inventory",
+      "title": "Shop records 2 damaged packets",
+      "expected": "Stock falls from 20 to 18",
+      "actual": "Stock 18",
+      "result": "Pass",
+      "ms": 80
+    },
+    {
+      "id": "ST-04",
+      "area": "Sales",
+      "title": "Cash sale of 1 packet at the shelf price",
+      "expected": "Total Rs. 155, stock 17",
+      "actual": "Total Rs. 155, stock 17",
+      "result": "Pass",
+      "ms": 178
+    },
+    {
+      "id": "ST-05",
+      "area": "Sales",
+      "title": "Sale larger than the stock",
+      "expected": "Refused, stock unchanged",
+      "actual": "Not enough stock for Sugar 1 kg.",
+      "result": "Pass",
+      "ms": 86
+    },
+    {
+      "id": "ST-06",
+      "area": "Sales",
+      "title": "Credit (udhaar) sale to a customer",
+      "expected": "Rs. 155 added to what the customer owes",
+      "actual": "Customer owes Rs. 155",
+      "result": "Pass",
+      "ms": 130
+    },
+    {
+      "id": "ST-07",
+      "area": "Generative AI",
+      "title": "Voice sale: \"do packet cheeni\" is read and matched",
+      "expected": "Sugar, quantity 2, price Rs. 155, in stock",
+      "actual": "Sugar 1 kg, quantity 2, Rs. 155",
+      "result": "Pass",
+      "ms": 53
+    },
+    {
+      "id": "ST-08",
+      "area": "Generative AI",
+      "title": "Voice sale with no quantity spoken",
+      "expected": "The owner is asked to check the quantity, nothing is guessed",
+      "actual": "No quantity was heard.",
+      "result": "Pass",
+      "ms": 44
+    },
+    {
+      "id": "ST-09",
+      "area": "Agentic AI",
+      "title": "Confirming the voice sale brings stock to the reorder point",
+      "expected": "Stock 14 and a restocking job is started by itself",
+      "actual": "Stock 14, job queued",
+      "result": "Pass",
+      "ms": 168
+    },
+    {
+      "id": "ST-10",
+      "area": "Agentic AI",
+      "title": "Agent forecasts, compares wholesalers and makes a proposal",
+      "expected": "Two wholesalers compared, cheaper one chosen, quantity at or above its minimum order",
+      "actual": "Expected values to be strictly equal:",
+      "result": "Fail",
+      "ms": 279
+    },
+    {
+      "id": "ST-11",
+      "area": "Agentic AI",
+      "title": "Owner changes the proposed quantity to 40",
+      "expected": "New version of the proposal with the new total",
+      "actual": "Cannot read properties of undefined (reading 'proposalId')",
+      "result": "Fail",
+      "ms": 1
+    },
+    {
+      "id": "ST-12",
+      "area": "Generative AI",
+      "title": "Owner asks a question about the proposal",
+      "expected": "An answer based on the proposal data",
+      "actual": "Cannot read properties of undefined (reading 'proposalId')",
+      "result": "Fail",
+      "ms": 0
+    },
+    {
+      "id": "ST-13",
+      "area": "Agentic AI",
+      "title": "Approving an old version of the proposal",
+      "expected": "Refused, no order is made",
+      "actual": "Cannot read properties of undefined (reading 'proposalId')",
+      "result": "Fail",
+      "ms": 0
+    },
+    {
+      "id": "ST-14",
+      "area": "Agentic AI",
+      "title": "Approving the current version",
+      "expected": "One order, and the wholesaler is notified",
+      "actual": "Cannot read properties of undefined (reading 'proposalId')",
+      "result": "Fail",
+      "ms": 0
+    },
+    {
+      "id": "ST-15",
+      "area": "Orders",
+      "title": "Wholesaler accepts, prepares, dispatches and delivers",
+      "expected": "Each step allowed in order, wholesaler stock falls once (500 to 460)",
+      "actual": "Order not found.",
+      "result": "Fail",
+      "ms": 38
+    },
+    {
+      "id": "ST-16",
+      "area": "Orders",
+      "title": "Shop receives 35 of 40 and closes the order",
+      "expected": "Shop stock 49, bill reduced by Rs. 710, 5 packets back at the wholesaler",
+      "actual": "Purchase order not found.",
+      "result": "Fail",
+      "ms": 44
+    },
+    {
+      "id": "ST-17",
+      "area": "Orders",
+      "title": "Shop places a normal order from the marketplace",
+      "expected": "Order saved as New with delivery charge",
+      "actual": "New, total Rs. 3740",
+      "result": "Pass",
+      "ms": 170
+    },
+    {
+      "id": "ST-18",
+      "area": "Orders",
+      "title": "Order below the minimum quantity",
+      "expected": "Refused with the minimum shown",
+      "actual": "The minimum order for Tapal Danedar 430 g is 4 packet.",
+      "result": "Pass",
+      "ms": 110
+    },
+    {
+      "id": "ST-19",
+      "area": "Orders",
+      "title": "Wholesaler changes the price while it is in the cart",
+      "expected": "Refused, the shop sees the old and new price",
+      "actual": "The price of Tapal Danedar 430 g changed from Rs. 860 to Rs. 880. Remove it and add it again to accept the new price.",
+      "result": "Pass",
+      "ms": 94
+    },
+    {
+      "id": "ST-20",
+      "area": "Orders",
+      "title": "Shop cancels after the wholesaler accepted",
+      "expected": "Order cancelled, stock and customer account restored",
+      "actual": "Cannot read properties of null (reading 'totalPurchases')",
+      "result": "Fail",
+      "ms": 6
+    },
+    {
+      "id": "ST-21",
+      "area": "Orders",
+      "title": "Wholesaler rejects a new order",
+      "expected": "Order Rejected and the shop is notified",
+      "actual": "Rejected, stock unchanged",
+      "result": "Pass",
+      "ms": 216
+    },
+    {
+      "id": "ST-22",
+      "area": "Agentic AI",
+      "title": "Agent runs again with enough stock",
+      "expected": "No proposal is made",
+      "actual": "Expected values to be strictly equal:",
+      "result": "Fail",
+      "ms": 282
+    }
+  ]
+}

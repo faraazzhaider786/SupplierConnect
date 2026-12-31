@@ -1,0 +1,54 @@
+{
+  "functions": {
+    "source": "functions",
+    "runtime": "nodejs22",
+    "ignore": [
+      "node_modules",
+      ".git",
+      "*.log",
+      "*.local",
+      "**/*.test.js",
+      "testing"
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "functions": {
+      "port": 5001
+    },
+    "ui": {
+      "enabled": true,
+      "port": 4000
+    }
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "supplierconnect-ead23",
+          "appId": "1:137473857594:android:f1d7773de2147dfef53d03",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "supplierconnect-ead23",
+          "configurations": {
+            "android": "1:137473857594:android:f1d7773de2147dfef53d03",
+            "ios": "1:137473857594:ios:bf7977ad368be08ff53d03",
+            "web": "1:137473857594:web:20c8fab337243e24f53d03"
+          }
+        }
+      }
+    }
+  }
+}

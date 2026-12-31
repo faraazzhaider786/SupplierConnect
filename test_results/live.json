@@ -1,0 +1,88 @@
+{
+  "suite": "live",
+  "url": "https://supplier-connect-api-fh786.vercel.app",
+  "ranAt": "2026-12-31T04:05:47.992Z",
+  "records": [
+    {
+      "id": "LIVE-01",
+      "area": "Availability",
+      "title": "Backend answers over HTTPS",
+      "expected": "Status ok",
+      "actual": "Status ok",
+      "result": "Pass",
+      "ms": 1215
+    },
+    {
+      "id": "LIVE-02",
+      "area": "Performance",
+      "title": "Health check: 100 requests, 10 at a time",
+      "expected": "95% within 2000 ms, no errors",
+      "actual": "half within 389 ms, 95% within 909 ms, slowest 1670 ms, 0 errors",
+      "result": "Pass",
+      "ms": 4814
+    },
+    {
+      "id": "LIVE-03",
+      "area": "Performance",
+      "title": "Signed-in order list: 50 requests, 5 at a time",
+      "expected": "95% within 4000 ms, no errors",
+      "actual": "half within 698 ms, 95% within 2771 ms, slowest 2831 ms, 0 errors",
+      "result": "Pass",
+      "ms": 9671
+    },
+    {
+      "id": "LIVE-04",
+      "area": "Security",
+      "title": "Private routes without a token, and shop routes as a wholesaler",
+      "expected": "401 and 403",
+      "actual": "HTTP 401 and 403",
+      "result": "Pass",
+      "ms": 1085
+    },
+    {
+      "id": "LIVE-05",
+      "area": "Generative AI",
+      "title": "Real Gemini reads English: \"two packets of sugar and one cooking oil\"",
+      "expected": "sugar 2, oil 1",
+      "actual": "Sugar 1 kg x 2, Dalda Cooking Oil 1 litre x 1",
+      "result": "Pass",
+      "ms": 4060
+    },
+    {
+      "id": "LIVE-06",
+      "area": "Generative AI",
+      "title": "Real Gemini reads Roman Urdu: \"teen packet cheeni aur do Olpers doodh\"",
+      "expected": "sugar 3, milk 2",
+      "actual": "Sugar 1 kg x 3, Olpers Milk 1 litre x 2",
+      "result": "Pass",
+      "ms": 1718
+    },
+    {
+      "id": "LIVE-07",
+      "area": "Generative AI",
+      "title": "Real Gemini reads Urdu: \"پانچ پیکٹ چینی اور ایک تپال چائے\"",
+      "expected": "sugar 5, tea 1",
+      "actual": "Sugar 1 kg x 5, Tapal Danedar 430 g x 1",
+      "result": "Pass",
+      "ms": 5072
+    },
+    {
+      "id": "LIVE-08",
+      "area": "Agentic AI",
+      "title": "Restocking agent runs on the live demo shop",
+      "expected": "A proposal with several products and compared wholesalers",
+      "actual": "2 products from 2 wholesaler(s), total Rs. 59985",
+      "result": "Pass",
+      "ms": 9729
+    },
+    {
+      "id": "LIVE-09",
+      "area": "Generative AI",
+      "title": "Owner asks why a wholesaler was chosen",
+      "expected": "An answer from the proposal data",
+      "actual": "Pak Dairy and Beverages was chosen because it ranked first with a score of 100/100, offering a unit price of 345, 1-day delivery, 100/100 reliability, and 403 units of available stock.",
+      "result": "Pass",
+      "ms": 3581
+    }
+  ]
+}

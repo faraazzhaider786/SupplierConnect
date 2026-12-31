@@ -1,0 +1,128 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function owns(field) {
+      return signedIn() && resource.data[field] == request.auth.uid;
+    }
+
+    function hasRole(roleName) {
+      return signedIn()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid))
+          .data.role == roleName;
+    }
+
+    function optionalAmount(data, field) {
+      return !(field in data)
+        || data[field] == null
+        || (data[field] is number && data[field] >= 0);
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.uid == userId
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.role in ['Shop Owner', 'Wholesaler']
+        && !('reliabilityScore' in request.resource.data)
+        && optionalAmount(request.resource.data, 'deliveryCharge')
+        && optionalAmount(request.resource.data, 'replenishmentBudget');
+      allow update: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.uid == userId
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.role == resource.data.role
+        && !request.resource.data.diff(resource.data).affectedKeys()
+          .hasAny(['reliabilityScore'])
+        && optionalAmount(request.resource.data, 'deliveryCharge')
+        && optionalAmount(request.resource.data, 'replenishmentBudget');
+      allow delete: if false;
+    }
+
+    function validProduct(data) {
+      return data.name is string && data.name.size() > 0
+        && data.price is number && data.price > 0
+        && data.stock is int && data.stock >= 0
+        && data.minimumOrder is int && data.minimumOrder >= 1
+        && data.leadTimeDays is int && data.leadTimeDays >= 0
+        && data.available is bool;
+    }
+
+    match /products/{productId} {
+      allow read: if hasRole('Shop Owner') || hasRole('Wholesaler');
+      allow create: if hasRole('Wholesaler')
+        && request.resource.data.ownerUid == request.auth.uid
+        && validProduct(request.resource.data);
+      allow update: if hasRole('Wholesaler') && owns('ownerUid')
+        && request.resource.data.ownerUid == request.auth.uid
+        && validProduct(request.resource.data);
+      allow delete: if hasRole('Wholesaler') && owns('ownerUid');
+    }
+
+    // Orders, inventory and the stock ledger change only through the backend,
+    // which checks prices, stock, status order and ownership.
+    match /orders/{orderId} {
+      allow read: if signedIn()
+        && (resource.data.buyerUid == request.auth.uid
+          || resource.data.supplierUid == request.auth.uid);
+      allow create, update, delete: if false;
+    }
+
+    match /inventory/{inventoryId} {
+      allow read: if hasRole('Shop Owner') && owns('ownerUid');
+      allow create, update, delete: if false;
+    }
+
+    match /inventory_ledger/{entryId} {
+      allow read: if hasRole('Shop Owner') && owns('ownerUid');
+      allow create, update, delete: if false;
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if signedIn()
+        && resource.data.recipientUid == request.auth.uid;
+      allow update: if signedIn()
+        && resource.data.recipientUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['read'])
+        && request.resource.data.read == true;
+      allow create, delete: if false;
+    }
+
+    match /sales/{saleId} {
+      allow read: if hasRole('Shop Owner') && owns('ownerUid');
+      allow create, update, delete: if false;
+    }
+
+    // Accounts of the shops that buy from a wholesaler.
+    match /customers/{customerId} {
+      allow read: if owns('ownerUid') && hasRole('Wholesaler');
+      // Created by the backend when an order is accepted.
+      allow create: if false;
+      // What a customer bought changes only through the backend.
+      allow update: if owns('ownerUid')
+        && hasRole('Wholesaler')
+        && resource.data.customerType == 'wholesale'
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['lastPayment', 'lastPaymentAt', 'totalPaid']);
+      allow delete: if false;
+    }
+
+    match /customer_payments/{paymentId} {
+      allow read: if owns('ownerUid') && hasRole('Wholesaler');
+      allow create: if request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.amount is number
+        && request.resource.data.amount > 0
+        && hasRole('Wholesaler')
+        && request.resource.data.customerType == 'wholesale'
+        && exists(/databases/$(database)/documents/customers/$(request.resource.data.customerId))
+        && get(/databases/$(database)/documents/customers/$(request.resource.data.customerId))
+          .data.ownerUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+  }
+}

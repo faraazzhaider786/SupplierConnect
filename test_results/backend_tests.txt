@@ -1,0 +1,129 @@
+✔ reorderAgent calculates target stock, respects incoming stock, and allocates budget (6.1804ms)
+✔ replenishmentOrchestrator generates one consolidated proposal and auditable agentRun (37.4538ms)
+✔ replenishmentOrchestrator bumps quantity to supplier MOQ when supplier has sufficient stock (4.0438ms)
+✔ supplierSelectionAgent ranks candidates and returns recommended supplier with explanation (12.0327ms)
+✔ normal order: only the received quantity enters inventory (204.0107ms)
+✔ checkout enforces price, minimum order, combined stock and total (59.8951ms)
+✔ order status follows one sequence and belongs to the right account (93.0093ms)
+✔ orders cannot be accepted for more stock than the wholesaler has (38.464ms)
+✔ orders saved by the earlier version still work (12.7693ms)
+✔ opening stock, damage and settings are saved once with a ledger entry (78.1796ms)
+✔ buying a product already on the shelf tops up the same item (47.7007ms)
+✔ a sale starts replenishment without an earlier agent run (24.4597ms)
+✔ a job that was never picked up does not swallow later sales (5.8555ms)
+✔ AI order can be accepted, delivered and received, and is not proposed twice (119.8474ms)
+✔ budget, storage limit and delivery charge shape the proposal (81.5684ms)
+✔ a new run keeps owner edits and drops items that are no longer needed (98.9397ms)
+✔ a wholesaler cannot set its own reliability (14.1067ms)
+Sale confirmation failed: The retail price of Sugar is now Rs. 100. Preview the sale again.
+✔ voice preview reports unclear products and quantities, and sales use the saved price (21.6264ms)
+✔ shops see business details of a wholesaler but not the email (19.9591ms)
+✔ D01 the same request ID on another product is still applied (12.122ms)
+✔ D02 a short delivery is billed only for what arrived (14.021ms)
+✔ D02 closing after an earlier partial receipt counts both receipts (7.6343ms)
+✔ D02 an order of which nothing arrived is cancelled and costs nothing (2.5194ms)
+✔ D03 shop can cancel an order that is Confirmed, and everything is undone (4.3623ms)
+✔ D03 sup can cancel an order that is Confirmed, and everything is undone (1.8214ms)
+✔ D03 sup can cancel an order that is Preparing, and everything is undone (2.4502ms)
+✔ D03 a dispatched order cannot be cancelled, and a shop cannot cancel one being prepared (4.166ms)
+✔ D04 a credit sale is added to what the customer owes, once (9.076ms)
+✔ D04 a sale cannot be charged to another shop's customer (2.2488ms)
+✔ D05 one agent run reads the wholesaler catalogue once, not once per product (17.8336ms)
+✔ D06 a repeated receipt request does not add the stock twice (3.3459ms)
+✔ full 14-step end-to-end replenishment lifecycle across multiple wholesalers (97.1461ms)
+✔ edge cases: sufficient stock skips job, price/stock change blocks approval, notification failure keeps POs (5.474ms)
+✔ builds seven labeled daily records for every product (10.3982ms)
+✔ demo data covers every collection and order status, and is repeatable (208.7123ms)
+✔ stock ledger adds up to the current stock and never goes below zero (22.6681ms)
+✔ sales, customer accounts and payments agree with each other (169.2326ms)
+✔ the AI agent makes a sensible proposal from the demo data for every shop (237.3824ms)
+✔ forecastService persists productForecasts and updates inventory forecast fields (13.7594ms)
+✔ groupItemsBySupplier groups items and computes supplier subtotals (3.7845ms)
+✔ upsertPendingProposal consolidates into existing pending proposal and increments version on change (49.97ms)
+✔ approveAndExecuteProposal creates one PO per wholesaler, outbox entries, and is idempotent (11.8579ms)
+✔ approveAndExecuteProposal rejects changed supplier price or version mismatch (2.4426ms)
+✔ confirmOrderDelivery updates inventory only by actual received quantities and tracks partial delivery (5.7449ms)
+✔ recordMovement deducts stock and writes a voice-sale ledger entry (5.017ms)
+✔ recordMovement rejects insufficient stock before writing (2.0527ms)
+✔ does not enqueue a replenishment job when stock + incoming exceeds ROP (17.3096ms)
+✔ enqueues a replenishment job for affected products at or below ROP and prevents duplicate jobs (6.3853ms)
+✔ merges rapid consecutive sales into the existing queued job for the same shop (5.2144ms)
+✔ confirmed sale atomically records stock, ledger, sale, and sales statistics (4.8961ms)
+✔ retry with the same sale ID and payload does not deduct stock twice (0.6225ms)
+✔ reusing a sale ID with a different payload is rejected (1.0727ms)
+✔ invalid unit quantities and insufficient stock write nothing (0.6603ms)
+✔ unit and packageSize matching succeeds and records audit fields (0.5042ms)
+✔ mismatched unit or packageSize is rejected without modifying inventory (0.5977ms)
+✔ extractSales parses JSON and flags a quantity that was not spoken (9.2416ms)
+✔ extractSales flags an unusable quantity instead of dropping the sale (4.6141ms)
+✔ extractSales reports Gemini API rejection details without exposing the key (2.9852ms)
+✔ matchProduct checks exact names, aliases, then partial names (1.459ms)
+✔ computeWeightedMovingAverage applies 0.5 / 0.3 / 0.2 weights across recent, previous, older buckets (5.7309ms)
+✔ stockout zero-sale days are excluded from demand averages (2.5216ms)
+✔ insufficient sales history uses fallbackDailyDemand and marks confidence as low (3.5876ms)
+✔ calculateReorderPoint computes (averageDailyDemand * leadTimeDays) + safetyStock (4.0857ms)
+✔ calculateReorderPoint respects minStock floor when higher than formula ROP (0.5942ms)
+✔ resolveEffectiveDailyDemand follows priority: averageDailyDemand -> forecastDailyDemand -> fallbackDailyDemand -> 0 (0.815ms)
+✔ checkReorderCondition accounts for incomingQuantity before triggering (0.9038ms)
+✔ calculateTargetStock computes Forecast * (LeadTime + CoverageDays) + SafetyStock (0.7569ms)
+✔ optimizeOrderQuantity enforces MOQ, package multiple, supplier stock, capacity, and budget (1.6316ms)
+✔ filterEligibleSuppliers excludes unavailable, below-MOQ, unit-mismatched, and out-of-area suppliers (6.7143ms)
+✔ scoreEligibleSuppliers normalizes 0-100 scores and applies 0.40/0.25/0.20/0.15 weights (1.976ms)
+✔ missing supplier reliability, leadTime, or deliveryCharge is flagged rather than invented (0.8585ms)
+ℹ tests 71
+ℹ suites 0
+ℹ pass 71
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3744.0144
+ℹ start of coverage report
+ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ file                           | line % | branch % | funcs % | uncovered lines
+ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ agents                         |        |          |         | 
+ℹ  demandForecastAgent.js        | 100.00 |   100.00 |  100.00 | 
+ℹ  purchasingAgent.js            |  94.12 |   100.00 |   66.67 | 12
+ℹ  reorderAgent.js               |  99.09 |    73.08 |  100.00 | 61
+ℹ  replenishmentOrchestrator.js  |  89.41 |    75.00 |   90.91 | 63-75 169-180 326-336
+ℹ  supplierSelectionAgent.js     | 100.00 |    75.00 |  100.00 | 
+ℹ index.js                       |  68.68 |    60.00 |   62.50 | 26-32 55-56 67-69 104-110 139-140 154 178-180 188-230 239-245 254-261
+ℹ middleware                     |        |          |         | 
+ℹ  rateLimit.js                  |  84.21 |    71.43 |  100.00 | 10-12
+ℹ  requireShopOwner.js           |  70.97 |    66.67 |  100.00 | 27-28 34-37 43-54
+ℹ routes                         |        |          |         | 
+ℹ  agentRoutes.js                |  46.27 |    55.56 |   44.44 | 21-23 27-32 36-44 56-62 69-70 78-87 91-105 109-128
+ℹ  inventoryRoutes.js            | 100.00 |   100.00 |  100.00 | 
+ℹ  orderRoutes.js                | 100.00 |    84.21 |  100.00 | 
+ℹ  purchaseRoutes.js             |  70.00 |   100.00 |   50.00 | 12-17 21-29
+ℹ scripts                        |        |          |         | 
+ℹ  seedAlAmdinaForecastSales.js  |  36.90 |    85.71 |   40.00 | 28-36 72-89 91-116 118-147 149-178 181-185
+ℹ  seedDemoData.js               |  81.47 |    91.43 |   84.85 | 373-380 382-389 391-455 458-462
+ℹ services                       |        |          |         | 
+ℹ  forecastService.js            |  94.04 |    74.07 |   87.50 | 32-38 74-75
+ℹ  inventoryService.js           |  93.30 |    72.73 |  100.00 | 12-13 69-70 126-127 129-130 132-133 165-166
+ℹ  notificationService.js        | 100.00 |   100.00 |  100.00 | 
+ℹ  orderService.js               |  94.25 |    78.26 |  100.00 | 25-26 38-39 84-85 87-88 92-93 109-110 125-126 129-130 205-206
+ℹ  proposalExplanationService.js |  26.22 |    54.55 |   33.33 | 16-18 21-26 41-87 90 92-108 111-157
+ℹ  proposalService.js            |  84.97 |    66.13 |   87.50 | 89-90 205-212 216-220 225-226 232-233 236-237 242-243 254-255 273-276 278-281 318-336
+ℹ  purchaseOrderService.js       |  91.80 |    74.59 |   86.67 | 48-49 57-58 61-62 75-76 90-91 95-96 109-110 126-129 147-148 156-157 160-161 342-346 350-354 361-362 364-365 370-371 378-379 386-387 509-510
+ℹ  recordMovement.js             |  88.24 |    62.50 |  100.00 | 6-7 11-12
+ℹ  replenishmentQueueService.js  |  98.31 |    88.64 |  100.00 | 39-40 80-81
+ℹ  sales.js                      |  88.71 |    81.73 |  100.00 | 10-11 43-61 69-70 90-91 103-104 142-143 177-178 181-182 199-200
+ℹ  salesHistoryService.js        | 100.00 |    75.00 |  100.00 | 
+ℹ  supplierService.js            | 100.00 |    69.05 |  100.00 | 
+ℹ  voiceSales.js                 |  91.80 |    72.09 |   92.31 | 6-7 9-10 59-60 66-67 70-71
+ℹ testing                        |        |          |         | 
+ℹ  fakeDb.js                     |  95.83 |    91.03 |   97.06 | 67 89-92
+ℹ utils                          |        |          |         | 
+ℹ  demandCalculator.js           | 100.00 |    88.06 |  100.00 | 
+ℹ  httpError.js                  |  88.24 |    75.00 |  100.00 | 13-14
+ℹ  orderStatus.js                | 100.00 |    75.00 |  100.00 | 
+ℹ  productMatching.js            | 100.00 |    61.54 |  100.00 | 
+ℹ  reorderCalculator.js          | 100.00 |    95.83 |  100.00 | 
+ℹ  supplierScoring.js            |  95.65 |    81.82 |  100.00 | 43-45 54-56 164-165
+ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ all files                      |  85.40 |    78.94 |   87.06 | 
+ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ end of coverage report

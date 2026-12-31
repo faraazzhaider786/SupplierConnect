@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "137473857594",
+    "project_id": "supplierconnect-ead23",
+    "storage_bucket": "supplierconnect-ead23.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:137473857594:android:f1d7773de2147dfef53d03",
+        "android_client_info": {
+          "package_name": "com.example.supplier_connect"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBzDEcffHhxylmb8V68F5JyXsy-seVJJeY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "supplier-connect-functions",
+  "private": true,
+  "description": "Supplier Connect voice sales API",
+  "main": "index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "start": "firebase emulators:start --only auth,firestore,functions --project supplierconnect-ead23",
+    "start:functions": "firebase emulators:start --only functions --project supplierconnect-ead23",
+    "test": "node --test",
+    "test:suites": "node --test --test-concurrency=1 \"testing/suites/*.suite.js\""
+  },
+  "dependencies": {
+    "@vercel/functions": "^3.13.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "firebase-admin": "^13.0.2",
+    "firebase-functions": "^6.3.2"
+  }
+}

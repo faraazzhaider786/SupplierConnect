@@ -1,0 +1,62 @@
+{
+  "suite": "performance",
+  "ranAt": "2026-12-31T03:47:58.813Z",
+  "node": "v24.19.0",
+  "database": "Firebase emulators (Auth and Firestore)",
+  "records": [
+    {
+      "id": "PERF-01",
+      "area": "Load",
+      "title": "Health check: 500 requests, 50 at a time",
+      "expected": "No errors, 95% within 200 ms",
+      "actual": "average 100.1 ms, 95% 150 ms, slowest 152.9 ms, 491 per second, 0 errors",
+      "result": "Pass",
+      "ms": 1021
+    },
+    {
+      "id": "PERF-02",
+      "area": "Load",
+      "title": "Load wholesaler details: 300 requests, 30 at a time",
+      "expected": "No errors, 95% within 500 ms",
+      "actual": "95% took up to 1044.7 ms",
+      "result": "Fail",
+      "ms": 4084
+    },
+    {
+      "id": "PERF-03",
+      "area": "Load",
+      "title": "Load purchase orders: 300 requests, 30 at a time",
+      "expected": "No errors, 95% within 800 ms",
+      "actual": "average 388.8 ms, 95% 661.1 ms, slowest 777.8 ms, 76 per second, 0 errors",
+      "result": "Pass",
+      "ms": 3962
+    },
+    {
+      "id": "PERF-04",
+      "area": "Load",
+      "title": "Save a sale: 60 requests, 1 at a time",
+      "expected": "No errors, 95% within 1000 ms",
+      "actual": "average 144.8 ms, 95% 206.5 ms, slowest 281 ms, 7 per second, 0 errors",
+      "result": "Pass",
+      "ms": 8686
+    },
+    {
+      "id": "PERF-05",
+      "area": "Load",
+      "title": "Place an order: 60 requests, 5 at a time",
+      "expected": "No errors, 95% within 1500 ms",
+      "actual": "average 123.4 ms, 95% 178.6 ms, slowest 193.3 ms, 40 per second, 0 errors",
+      "result": "Pass",
+      "ms": 1504
+    },
+    {
+      "id": "PERF-06",
+      "area": "Load",
+      "title": "Full AI restocking run (24 products, 5 weeks of sales): 10 requests, 1 at a time",
+      "expected": "No errors, 95% within 5000 ms",
+      "actual": "average 370.7 ms, 95% 431.2 ms, slowest 431.2 ms, 3 per second, 0 errors",
+      "result": "Pass",
+      "ms": 3707
+    }
+  ]
+}

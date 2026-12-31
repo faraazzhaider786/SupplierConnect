@@ -1,0 +1,107 @@
+{
+  "suite": "reliability",
+  "ranAt": "2026-12-31T03:56:30.724Z",
+  "node": "v24.19.0",
+  "database": "Firebase emulators (Auth and Firestore)",
+  "records": [
+    {
+      "id": "REL-01",
+      "area": "Lost reply",
+      "title": "The same sale is sent 5 times",
+      "expected": "Saved once, stock falls once",
+      "actual": "1 sale, stock 50 to 47",
+      "result": "Pass",
+      "ms": 338
+    },
+    {
+      "id": "REL-02",
+      "area": "Lost reply",
+      "title": "The same order, status change and receipt are each sent twice",
+      "expected": "Each is applied once",
+      "actual": "Wholesaler stock 90, shop stock 4",
+      "result": "Pass",
+      "ms": 557
+    },
+    {
+      "id": "REL-03",
+      "area": "Simultaneous use",
+      "title": "10 sales of the last 6 units at the same moment",
+      "expected": "Exactly 6 succeed, stock ends at 0 and never below",
+      "actual": "6 succeeded, 4 refused, stock 0",
+      "result": "Pass",
+      "ms": 6736
+    },
+    {
+      "id": "REL-04",
+      "area": "Simultaneous use",
+      "title": "5 shops order 30 each, wholesaler has 100 and accepts all at once",
+      "expected": "Only 3 can be accepted, stock ends at 10",
+      "actual": "3 accepted, 2 refused, stock 10",
+      "result": "Pass",
+      "ms": 3958
+    },
+    {
+      "id": "REL-05",
+      "area": "Simultaneous use",
+      "title": "The same sale is sent twice at the same moment (double tap)",
+      "expected": "Saved once",
+      "actual": "Stock 10 to 8",
+      "result": "Pass",
+      "ms": 2692
+    },
+    {
+      "id": "REL-06",
+      "area": "AI service down",
+      "title": "Gemini answers with an error during a voice sale",
+      "expected": "Clear message, no crash, manual sale still works",
+      "actual": "The AI service could not read this sale. Try again or use New Sale.",
+      "result": "Pass",
+      "ms": 130
+    },
+    {
+      "id": "REL-07",
+      "area": "AI service down",
+      "title": "Gemini cannot be reached during a voice sale",
+      "expected": "Clear message, no crash, manual sale still works",
+      "actual": "The AI service could not read this sale. Try again or use New Sale.",
+      "result": "Pass",
+      "ms": 101
+    },
+    {
+      "id": "REL-08",
+      "area": "AI service down",
+      "title": "Gemini is down while the restocking agent runs",
+      "expected": "Proposal is still made, with a plain explanation",
+      "actual": "Proposal made: 17 kg",
+      "result": "Pass",
+      "ms": 131
+    },
+    {
+      "id": "REL-09",
+      "area": "AI service down",
+      "title": "Gemini invents a number in an explanation",
+      "expected": "The invented text is not shown",
+      "actual": "Replaced by the plain explanation",
+      "result": "Pass",
+      "ms": 138
+    },
+    {
+      "id": "REL-10",
+      "area": "All or nothing",
+      "title": "A sale of two items where the second has no stock",
+      "expected": "Nothing is saved, first item unchanged",
+      "actual": "Refused, stock still 5",
+      "result": "Pass",
+      "ms": 90
+    },
+    {
+      "id": "REL-11",
+      "area": "Long run",
+      "title": "300 sales one after another",
+      "expected": "All succeed and the stock is exact",
+      "actual": "300 of 300 saved, stock 700",
+      "result": "Pass",
+      "ms": 31966
+    }
+  ]
+}
